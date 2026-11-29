@@ -37,10 +37,11 @@ jobs:
     if: vars.NPACK_PUBLISHER != ''
 
     steps:
-      - name: Check out the tag
+      # The scripts come from the ref this run started on: the tag for a
+      # release, main for a manual republish of an older one. Only the release
+      # and the URLs the events name come from the input tag.
+      - name: Check out the scripts
         uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.tag }}
 
       - name: Publish the release's .npk
         env:

@@ -16,7 +16,7 @@
 source packaging/npack.sh
 
 tag=${1:?usage: packaging/publish-npk.sh TAG (e.g. v0.1.6)}
-: "${NPACK_SECRET_KEY:?set NPACK_SECRET_KEY to the publisher's secret key (hex or nsec1...)}"
+: "${NPACK_SECRET_KEY:?set NPACK_SECRET_KEY to the publisher secret key (hex or nsec1...)}"
 if [[ -z ${NPACK_RELAYS:-} ]]; then
     echo "set NPACK_RELAYS to at least one wss:// relay" >&2
     exit 1
