@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 name: npack
 
-# Publishes a release's .npk to Nostr (imattau/npack). release.yml calls this
-# after the GitHub release exists; run it by hand (Actions -> npack, with the
-# tag) to republish an older release.
+# Publishes a release's .npk to Nostr (imattau/npack) by hand, for a release
+# that needs republishing. release.yml runs the same script itself when it
+# cuts a release, in the protected release environment.
 #
 # Repository variables:
 #   NPACK_PUBLISHER       the npub the .npk embeds; publishing is skipped when

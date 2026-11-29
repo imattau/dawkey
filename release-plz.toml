@@ -14,8 +14,11 @@ pr_labels = ["release"]
 
 # Dawkey itself: its changelog lists the changes to every crate, and its tag
 # v<version> is what the Release workflow (release.yml) builds packages for.
+# The app ships through GitHub releases and npack, not crates.io: the git tag
+# is its source of truth, so release-plz bumps and tags it but never publishes.
 [[package]]
 name = "dawkey"
+git_only = true
 changelog_update = true
 changelog_path = "CHANGELOG.md"
 changelog_include = [

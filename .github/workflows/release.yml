@@ -112,15 +112,26 @@ jobs:
               --notes "Install the package for your distribution as [packaging/README.md](https://github.com/$GH_REPO/blob/$TAG/packaging/README.md#installing-a-release) shows. \`SHA256SUMS\` lists each file's checksum."
           fi
 
-  # Signs the release's .npk and publishes its events, after the release job
-  # has attached the file the events point at. Kept out of this workflow's
-  # permissions: the publisher key lives in the protected release environment.
+  # A job of its own rather than a call to npack.yml: a called workflow does
+  # not take on the environment's secrets here, and the signing key lives in
+  # the protected release environment. npack.yml stays for manual republishes.
   npack:
     name: npack
     needs: release
-    if: inputs.tag || (github.event_name == 'push' && github.ref_type == 'tag')
+    if: (inputs.tag || (github.event_name == 'push' && github.ref_type == 'tag')) && vars.NPACK_PUBLISHER != ''
+    runs-on: ubuntu-latest
+    environment: release
     permissions:
       contents: read
-    uses: ./.github/workflows/npack.yml
-    with:
-      tag: ${{ inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Check out the scripts
+        uses: actions/checkout@v7
+
+      - name: Publish the release's .npk
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NPACK_SECRET_KEY: ${{ secrets.NPACK_SECRET_KEY }}
+          NPACK_RELAYS: ${{ vars.NPACK_RELAYS }}
+          NPACK_BLOSSOM_SERVERS: ${{ vars.NPACK_BLOSSOM_SERVERS }}
+        run: packaging/publish-npk.sh "${{ inputs.tag || github.ref_name }}"
