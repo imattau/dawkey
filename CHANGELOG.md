@@ -7,6 +7,78 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.8](https://github.com/imattau/dawkey/compare/v0.1.7...v0.1.8) - 2026-11-29
+
+### Added
+
+- add a guitar tuner
+- *(ui)* make the Mixer+Rack pane resizable and scroll the rack sidebar
+- *(ui)* open a window per monitor for the MultiMonitor layout
+- *(ui)* add App-level support for multiple simultaneous windows
+- *(ui)* implement the Widescreen layout
+- *(ui)* add a Layout preference for multi-monitor and widescreen views
+- add Duplicate, Rename, Insert, Color, Select All Clips and Change Output to the track context menu
+- *(ui)* organize preferences into pages
+- *(ui)* pan the timeline on scroll over empty space or the ruler
+- *(ui)* drag several selected clips together in the arrange view
+- *(ui)* drag-select and multi-select clips in the arrange timeline
+- *(plugins)* add a synthesized house sample kit
+- *(ui)* rename a project by double-clicking the window title
+- *(ui)* add new/open/save/close project buttons to the status bar
+- *(dsp)* add phaser rack effect
+- *(dsp)* add auto-wah rack effect and guitar presets
+- *(arrange)* multi-track selection, context menu, mix down & non-destructive track delete
+- add non-4/4 drum patterns and step sequencer meter buttons
+- add genre drum patterns and drum fill patterns
+- patch individual drum pads to their own buses
+- *(core)* add a synthesized Metal drum kit preset
+- *(dsp)* add four more sample kits, spanning jazz/lofi/vintage/latin
+- *(dsp)* add a real-recording sample kit for the drum machine
+- *(ui)* double the arrange header's button row for +Drum
+- *(ui)* add the drum step sequencer view
+- *(rack)* bass presets, and two dedicated bass cabinets
+- *(rack)* more curated presets, and save your own
+- make single-channel (guitar) input easy to set up
+- *(ui)* add a gradient primitive, use it for the title bar
+- *(rack)* add 19-inch studio guitar effects rack and built-in DSP units
+- *(core)* add drum track, kit and pattern commands
+- *(dsp)* add a synthesized drum kit instrument
+- *(mcp)* add mix_review tool for mix diagnostics and fix suggestions
+
+### Fixed
+
+- *(ui)* stop the piano roll/step sequencer from opening on every monitor
+- *(ui)* show a new rack unit without needing to switch to the Rack page
+- *(ui)* insert a drum track above/below a drum track, not plain MIDI
+- *(ui)* scroll the arrange view to follow the playhead during playback
+- match drum step sequencer pads and clips to the time signature
+- *(core)* keep per-pad bus routing across a drum kit change
+- *(core)* keep the drum instrument's plugin ID across a kit change
+- *(ui)* stop the step sequencer's two sections sharing names
+- *(ui)* page the drum kit's rack unit instead of overflowing it
+- *(ui)* theme meter colors, add a recessed fader groove
+- *(dsp)* stop the compressor boosting whatever hits it first
+- *(plugins)* reload a VST3 plugin right away when it asks to be
+- *(render)* pick the discrete GPU so the window is not black
+
+### Other
+
+- *(release-plz)* stop publishing to crates.io
+- *(release-plz)* publish npack from the release job and keep the app off crates.io
+- *(release-plz)* run from this repository
+- Add audio clip fades and crossfades
+- Add new project setup flow
+- *(ui)* split ViewState into per-view and shared state
+- Merge pull request #4 from imattau/demo/showcase-project
+- *(ui)* move the step sequencer's kits/patterns into a sidebar
+- *(ui)* name the dialogs' shared spacing and radius
+- *(ui)* consolidate dialog/window shadows into an Elevation token
+- *(dsp)* add a latency regression test for the builtin rack units
+- *(plugins)* warm the built-in drum kit cache in the background
+- Merge pull request #5 from imattau/feat/drum-machine
+- Merge pull request #3 from imattau/feat/guitar-rack
+- *(studio)* confirm monitoring hears the rack live, not just takes
+
 ## [0.1.7](https://github.com/imattau/dawkey/compare/v0.1.6...v0.1.7) - 2026-11-29
 
 ### Fixed

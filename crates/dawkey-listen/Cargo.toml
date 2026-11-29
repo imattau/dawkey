@@ -1,6 +1,6 @@
 [package]
 name = "dawkey-listen"
-version = "0.1.0"
+version = "0.1.1"
 edition.workspace = true
 rust-version.workspace = true
 description = "Dawkey's descriptions of audio for agents that can't hear it: spectra, pitch, rhythm, reports and pictures"
