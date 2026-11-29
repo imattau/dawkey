@@ -34,11 +34,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Debian 13 also builds the generic tarball: its glibc is older than
-          # most distributions', so the binary runs on more of them.
+          # Debian 13 also builds the generic tarball and the npack package:
+          # its glibc is older than most distributions', so the binary runs on
+          # more of them, and the .npk is packed from that same tarball.
           - name: debian-13
             image: debian:trixie
-            script: packaging/build-deb.sh && packaging/build-tarball.sh
+            script: packaging/build-deb.sh && packaging/build-tarball.sh && packaging/build-npk.sh
           - name: ubuntu-26.04
             image: ubuntu:26.04
             script: packaging/build-deb.sh
@@ -63,6 +64,7 @@ jobs:
           docker run --rm
           --volume "$PWD:/src" --workdir /src
           --env GITHUB_REF_TYPE=${TAG:+tag} --env GITHUB_REF_NAME=$TAG
+          --env NPACK_PUBLISHER=${{ vars.NPACK_PUBLISHER }}
           ${{ matrix.image }}
           bash -c '${{ matrix.script }}'
 
@@ -109,3 +111,16 @@ jobs:
               --generate-notes \
               --notes "Install the package for your distribution as [packaging/README.md](https://github.com/$GH_REPO/blob/$TAG/packaging/README.md#installing-a-release) shows. \`SHA256SUMS\` lists each file's checksum."
           fi
+
+  # Signs the release's .npk and publishes its events, after the release job
+  # has attached the file the events point at. Kept out of this workflow's
+  # permissions: the publisher key lives in the protected release environment.
+  npack:
+    name: npack
+    needs: release
+    if: inputs.tag || (github.event_name == 'push' && github.ref_type == 'tag')
+    permissions:
+      contents: read
+    uses: ./.github/workflows/npack.yml
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}

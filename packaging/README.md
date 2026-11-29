@@ -8,8 +8,10 @@ Dawkey's packages are built with GitHub Actions, each in a container of the dist
 | `build-rpm.sh`     | Fedora 44                         | `dist/dawkey-<version>-1.fc44.<arch>.rpm`                      |
 | `build-arch.sh`    | Arch Linux                        | `dist/dawkey-<version>-1-<arch>.pkg.tar.zst` (`arch/PKGBUILD`) |
 | `build-tarball.sh` | after `build-deb.sh` on Debian 13 | `dist/dawkey-<version>-<arch>.tar.zst`                         |
+| `build-npk.sh`     | after `build-tarball.sh` on Debian 13 | `dist/dawkey-<version>-linux-<arch>.npk` and `dist/dawkey-<version>.manifest.json` |
+| `publish-npk.sh`   | after a release                    | signs the release's `.npk` and publishes its events to Nostr    |
 
-Each build script installs the package it made and runs `dawkey --version`. The `.deb` and `.rpm` metadata is in the root `Cargo.toml` (`[package.metadata.deb]`, `[package.metadata.generate-rpm]`).
+The `.deb`, `.rpm` and Arch scripts install the package they made and run `dawkey --version`; `build-tarball.sh` and `build-npk.sh` only make their archives (the `.npk` is packed from the tarball, so it carries the same binary). The `.deb` and `.rpm` metadata is in the root `Cargo.toml` (`[package.metadata.deb]`, `[package.metadata.generate-rpm]`).
 
 For example, to build the Fedora package with Podman:
 
@@ -24,6 +26,8 @@ Releases go through release-plz (`.github/workflows/release-plz.yml`, configured
 A tag `v<version>` pushed by hand works too: the release workflow builds it, and makes the release, with notes generated from the merged pull requests, if there isn't one yet. If the tag doesn't match dawkey's version in `Cargo.toml`, the builds fail and nothing is released.
 
 Running the workflow by hand (Actions → Release → Run workflow) only builds the packages and keeps them as the run's artifacts, which is a way to try a packaging change before tagging.
+
+The same workflow attaches the `.npk` and its manifest, and then publishes them to Nostr with [npack](https://github.com/imattau/npack) (`.github/workflows/npack.yml`). The release is signed by the repository variable `NPACK_PUBLISHER` (an npub), with the matching secret key (hex or `nsec1…`) in the protected `release` environment's `NPACK_SECRET_KEY`; relays come from `NPACK_RELAYS` and optional Blossom mirrors from `NPACK_BLOSSOM_SERVERS` (one URL per line each). Without `NPACK_PUBLISHER` the `.npk` is still built and attached, and nothing is published.
 
 ## Installing a release
 
@@ -55,6 +59,20 @@ Unpack `dawkey-<version>-x86_64.tar.zst` into a prefix, for example `~/.local`:
 
 ```sh
 tar -xf dawkey-<version>-x86_64.tar.zst -C ~/.local --strip-components=1
+```
+
+### npack
+
+[npack](https://github.com/imattau/npack) installs the `.npk` into `~/.local` for one user (or the system with `sudo`). Installed from Nostr, it also checks the publisher's signature and the artifact's SHA-256 before anything is written:
+
+```sh
+npack install <publisher>/dawkey --relay wss://relay.ditto.pub --user
+```
+
+Or install the release's file directly (it proves the archive's integrity, not who published it):
+
+```sh
+npack install ./dawkey-<version>-linux-x86_64.npk --user
 ```
 
 It needs what's listed under [Runtime requirements](../README.md#runtime-requirements), including the PipeWire, lilv and libxkbcommon libraries.
