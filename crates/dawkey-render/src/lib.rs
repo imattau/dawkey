@@ -72,8 +72,19 @@ impl Gpu {
         surface: Option<&wgpu::Surface<'_>>,
         preference: GpuPreference,
     ) -> Result<Self, RenderError> {
+        // A compositor usually scans out from the discrete GPU when there is
+        // one (a desktop with an iGPU and a graphics card), and importing the
+        // integrated GPU's buffers there can leave the window black. The
+        // discrete adapter is the one more often wired to the outputs;
+        // WGPU_POWER_PREF=low asks for the integrated one instead.
+        let power_preference = match preference {
+            GpuPreference::Software => wgpu::PowerPreference::LowPower,
+            GpuPreference::Hardware => {
+                wgpu::PowerPreference::from_env().unwrap_or(wgpu::PowerPreference::HighPerformance)
+            }
+        };
         let adapter = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
-            power_preference: wgpu::PowerPreference::LowPower,
+            power_preference,
             force_fallback_adapter: preference == GpuPreference::Software,
             compatible_surface: surface,
             ..Default::default()
