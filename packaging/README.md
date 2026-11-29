@@ -1,6 +1,6 @@
 # Packaging
 
-Dawkey's packages are built with GitHub Actions, each in a container of the distribution it's for, and attached to a release on the repository's [Releases page](https://github.com/quonic/dawkey/releases). The scripts here do the work, so they also run locally (as root in a container, from the repository root):
+Dawkey's packages are built with GitHub Actions, each in a container of the distribution it's for, and attached to a release on the repository's [Releases page](https://github.com/imattau/dawkey/releases). The scripts here do the work, so they also run locally (as root in a container, from the repository root):
 
 | Script             | Runs on                           | Makes                                                          |
 | ------------------ | --------------------------------- | -------------------------------------------------------------- |
@@ -31,7 +31,7 @@ The same workflow attaches the `.npk` and its manifest, and then publishes them 
 
 ## Installing a release
 
-Download the package for your distribution from the [Releases page](https://github.com/quonic/dawkey/releases) and install it with your package manager, which also installs what it depends on. Packages from the Releases page don't update themselves: install the next release the same way.
+Download the package for your distribution from the [Releases page](https://github.com/imattau/dawkey/releases) and install it with your package manager, which also installs what it depends on. Packages from the Releases page don't update themselves: install the next release the same way.
 
 ### Fedora 44
 

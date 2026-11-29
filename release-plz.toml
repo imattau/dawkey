@@ -41,5 +41,5 @@ git_release_name = "Dawkey {{ version }}"
 git_release_body = """
 {{ changelog }}
 
-Install the package for your distribution as [packaging/README.md](https://github.com/quonic/dawkey/blob/v{{ version }}/packaging/README.md#installing-a-release) shows. `SHA256SUMS` lists each file's checksum.
+Install the package for your distribution as [packaging/README.md](https://github.com/imattau/dawkey/blob/v{{ version }}/packaging/README.md#installing-a-release) shows. `SHA256SUMS` lists each file's checksum.
 """

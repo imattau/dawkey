@@ -36,7 +36,7 @@ jobs:
   publish:
     name: Publish to crates.io
     runs-on: ubuntu-latest
-    if: github.repository == 'quonic/dawkey'
+    if: github.repository == 'imattau/dawkey'
     # As in ci.yml: `cargo publish` builds each crate, which needs the same
     # system libraries.
     container:

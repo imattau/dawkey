@@ -62,7 +62,7 @@ members = ["crates/*"]
 [workspace.package]
 edition = "2024"
 rust-version = "1.88"
-repository = "https://github.com/quonic/dawkey.git"
+repository = "https://github.com/imattau/dawkey.git"
 license = "AGPL-3.0-or-later"
 
 [workspace.dependencies]

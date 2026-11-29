@@ -72,7 +72,7 @@ If the video doesn't play here, [download it (WebM)](screenshots/Automation-Demo
 
 ## Installing
 
-Packages for Fedora 44, Debian 13, Ubuntu 26.04 and Arch Linux, and a tarball for other distributions, are on the [Releases page](https://github.com/quonic/dawkey/releases). [packaging/README.md](packaging/README.md#installing-a-release) shows how to install them.
+Packages for Fedora 44, Debian 13, Ubuntu 26.04 and Arch Linux, and a tarball for other distributions, are on the [Releases page](https://github.com/imattau/dawkey/releases). [packaging/README.md](packaging/README.md#installing-a-release) shows how to install them.
 
 On anything else, or to run the latest code, build Dawkey from source.
 
