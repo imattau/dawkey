@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.7](https://github.com/imattau/dawkey/compare/v0.1.6...v0.1.7) - 2026-11-29
+
+### Fixed
+
+- *(render)* draw on the discrete GPU so the window is not black
+
 ## [0.1.6](https://github.com/quonic/dawkey/compare/v0.1.5...v0.1.6) - 2026-11-01
 
 ### Added

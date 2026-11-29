@@ -1,6 +1,6 @@
 [package]
 name = "dawkey"
-version = "0.1.6"
+version = "0.1.7"
 edition.workspace = true
 rust-version.workspace = true
 description = "A digital audio workstation for the Linux (Wayland + PipeWire) desktop"
